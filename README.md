@@ -24,7 +24,7 @@ This repository is strictly a **Data Rescue** effort released openly to the scie
 .
 ├── data/
 │   ├── raw/
-│   │   └── NASA_TR_R-277_RAW_RFC4180.csv   # Verified raw transcription (579 rows × 7 cols)
+│   │   └── NASA_TR_R-277_RAW.csv   # Verified raw transcription (579 rows × 7 cols)
 │   └── processed/
 │       └── NASA_TR_R-277_FAIR.csv          # Normalized FAIR / ISO 8601 output (579 rows × 18 cols)
 ├── src/
@@ -42,7 +42,7 @@ Because the 1968 scanned PDF tables exhibit severe degradation for traditional O
    * Each table page of the original NASA TR R-277 PDF was split and converted into individual JPG images.
    * Images were transcribed into tabular CSV format using **Google Gemini**, followed by **manual line-by-line verification** against the original scanned PDF.
    * **Superscript footnotes preserved:** Original numeric superscript footnotes printed in the source tables were resolved into a dedicated `Notes` column rather than discarded or left merged into date strings.
-   * The verified raw CSV (`NASA_TR_R-277_RAW_RFC4180.csv`) is preserved intact as an auditable baseline.
+   * The verified raw CSV (`NASA_TR_R-277_RAW.csv`) is preserved intact as an auditable baseline.
 2. **Reproducible FAIR Transformation (`src/etl_tr277.py`):**
    * A zero-dependency Python 3 script (standard library only) ingests the raw CSV and produces `data/processed/NASA_TR_R-277_FAIR.csv` (UTF-8 without BOM, RFC 4180, LF).
    * The script parses dates and times into **ISO 8601** (distinguishing `UT` with `Z` suffix from local/Berlin times), splits embedded durations out of `location`, applies explicit and auditable errata fixes logged in `qa_flag`, and checks ID continuity (`1..579`) and chronological order.
@@ -50,7 +50,7 @@ Because the 1968 scanned PDF tables exhibit severe degradation for traditional O
 ### Reproduce Processed Dataset
 
 ```bash
-python3 src/etl_tr277.py data/raw/NASA_TR_R-277_RAW_RFC4180.csv -o data/processed/NASA_TR_R-277_FAIR.csv
+python3 src/etl_tr277.py data/raw/NASA_TR_R-277_RAW.csv -o data/processed/NASA_TR_R-277_FAIR.csv
 ```
 
 ---
